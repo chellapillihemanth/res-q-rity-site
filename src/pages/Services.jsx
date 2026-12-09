@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
-import { Plus } from 'lucide-react'
+import { Plus, Search, RefreshCw, KeyRound, Bell, Settings2, ClipboardCheck, CircleAlert, EyeOff } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import CTA from '../components/CTA'
-import { FadeUp, Label, Photo, Rule, SectionHeader, ease } from '../components/ui'
+import { Button, FadeUp, Label, Photo, Rule, SectionHeader, ease } from '../components/ui'
 import { Roadmap, VcisoTable } from '../components/sections'
 import { audits, isoPhases, programServices, serviceTracks } from '../data/content'
 
@@ -65,6 +65,126 @@ function Program() {
               </ul>
             </FadeUp>
           ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function CertificateManagement() {
+  const risks = [
+    { icon: CircleAlert, title: 'Expired certificates', text: 'Missed renewals can interrupt services and customer access.' },
+    { icon: EyeOff, title: 'Shadow certificates', text: 'Unknown certificates leave teams without clear ownership or oversight.' },
+    { icon: ClipboardCheck, title: 'Audit findings', text: 'Incomplete inventories and renewal records create avoidable evidence gaps.' },
+  ]
+
+  const capabilities = [
+    { icon: Search, title: 'Discovery and inventory', text: 'Find public, private and unmanaged certificates; record owners and usage.' },
+    { icon: RefreshCw, title: 'Lifecycle automation', text: 'Automate certificate issue, renewal and revocation where supported.' },
+    { icon: KeyRound, title: 'Private CA and internal PKI', text: 'Design and manage certificate authorities, policies and key workflows.' },
+    { icon: Bell, title: 'Expiry monitoring and alerts', text: 'Track validity and send alerts early enough to act.' },
+    { icon: Settings2, title: 'Tool selection and implementation', text: 'Procure and integrate vendor-neutral tools that fit your environment.' },
+    { icon: ClipboardCheck, title: 'Compliance reporting', text: 'Maintain lifecycle records and evidence for reviews and audits.' },
+  ]
+
+  const steps = [
+    ['01', 'Discover', 'Find certificates and owners across your environment.'],
+    ['02', 'Design', 'Set policies, responsibilities and renewal paths.'],
+    ['03', 'Automate', 'Configure issue, renewal and revocation workflows.'],
+    ['04', 'Manage', 'Monitor expiry, resolve exceptions and report status.'],
+  ]
+
+  const alignments = [
+    ['ISO 27001', 'Cryptography and key-lifecycle evidence.'],
+    ['SOC 2', 'Supports security and availability control evidence.'],
+    ['PCI DSS', 'Supports in-scope TLS and key-management controls.'],
+    ['RBI', 'Supports cryptographic controls and secure transmission.'],
+    ['DPDPA', 'Supports encryption safeguards for personal-data systems.'],
+  ]
+
+  return (
+    <section id="certificates" className="scroll-mt-20 bg-ink-2 py-24 md:py-32">
+      <div className="wrap">
+        <div className="grid gap-8 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-8">
+            <Label><span className="text-accent">Digital Certificate Management</span></Label>
+            <h2 className="mt-5 max-w-4xl font-wide text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-fg sm:text-4xl md:text-5xl">
+              Never Let a Certificate Expire Unnoticed.
+            </h2>
+            <p className="mt-5 max-w-2xl leading-relaxed md:text-lg">
+              One clear inventory for public and internal certificates, with renewal automation and expiry alerts.
+            </p>
+            <div className="mt-7">
+              <Button to="/contact#enquiry">Book a Certificate Health Check</Button>
+            </div>
+          </div>
+          <p className="font-mono text-xs leading-relaxed text-dim md:col-span-4 md:border-l md:border-line md:pl-6">
+            Public TLS maximum validity moves from 200 to 100 days on 15 March 2027, then to 47 days on 15 March 2029. Manual tracking will not keep pace.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">
+          {risks.map(({ icon: Icon, title, text }) => (
+            <FadeUp key={title} className="bg-ink p-6 sm:p-7">
+              <Icon className="h-5 w-5 text-accent" strokeWidth={1.6} />
+              <h3 className="mt-5 font-wide text-lg font-medium text-fg">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed">{text}</p>
+            </FadeUp>
+          ))}
+        </div>
+
+        <div className="mt-20">
+          <SectionHeader label="What we do" title="A managed certificate lifecycle," muted="from discovery to renewal." />
+          <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {capabilities.map(({ icon: Icon, title, text }) => (
+              <FadeUp key={title} className="bg-ink p-6 transition-colors hover:bg-ink-2 sm:p-7">
+                <Icon className="h-5 w-5 text-accent" strokeWidth={1.6} />
+                <h3 className="mt-5 font-wide text-lg font-medium text-fg">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed">{text}</p>
+              </FadeUp>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-20">
+          <SectionHeader label="How it works" title="Four clear steps," muted="one managed lifecycle." />
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map(([number, title, text]) => (
+              <FadeUp as="li" key={number} className="bg-ink p-6 sm:p-7">
+                <span className="font-mono text-xs text-accent">{number}</span>
+                <h3 className="mt-5 font-wide text-lg font-medium text-fg">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed">{text}</p>
+              </FadeUp>
+            ))}
+          </ol>
+        </div>
+
+        <div className="mt-20 grid gap-8 md:grid-cols-12 md:items-start">
+          <div className="md:col-span-4">
+            <Label>Compliance alignment</Label>
+            <h3 className="mt-4 font-wide text-2xl font-semibold text-fg">PKI supports your controls and evidence.</h3>
+            <p className="mt-3 text-sm leading-relaxed">Certificate management can support relevant control evidence; it does not certify compliance on its own.</p>
+          </div>
+          <dl className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 md:col-span-8">
+            {alignments.map(([framework, text]) => (
+              <div key={framework} className="bg-ink p-5 sm:p-6">
+                <dt className="font-mono text-xs uppercase tracking-[0.12em] text-accent">{framework}</dt>
+                <dd className="mt-2 text-sm leading-relaxed">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="mt-16 flex flex-col gap-5 border-t border-line pt-7 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <Label>Who it is for</Label>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed">Teams that manage certificates across critical platforms, customer services and regulated environments.</p>
+          </div>
+          <ul className="flex flex-wrap gap-2">
+            {['BFSI', 'SaaS', 'Healthcare'].map((industry) => (
+              <li key={industry} className="rounded-full border border-line-strong px-3 py-1.5 font-mono text-xs text-fg">{industry}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -194,6 +314,7 @@ export default function Services() {
         <TrackIndex />
       </PageHero>
       <Program />
+      <CertificateManagement />
       <Audit />
       <Iso />
       <OnDemand />

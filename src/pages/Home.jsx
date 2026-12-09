@@ -8,7 +8,7 @@ import { ArrowLink, Button, FadeUp, Label, Photo, Rule, SectionHeader, ease } fr
 import { Approach, Assessment, CaseStudy, Faq, FrameworksBand, ImageBand, Industries, LogoWall, Process, Testimonials } from '../components/sections'
 import { bookingLink, caseStudies, solutionProblems, whatsappHref } from '../data/content'
 
-const credentials = ['DSCI member', 'Incubated at IIM Bangalore · NSRCEL', 'Based at T-Hub']
+const credentials = ['Forbes India DGEMS 2026 · Select 200', 'Incubated at IIM Bangalore · NSRCEL', 'Founded in 2022']
 
 // Entry points at the foot of the hero: each routes a visitor straight to what they came for.
 const entryPoints = [
@@ -101,7 +101,7 @@ function Hero() {
         </motion.ul>
 
         <h1 className="mt-8 max-w-6xl font-wide text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-fg sm:text-6xl md:text-7xl lg:text-[4.9rem]">
-          {['Security that runs', 'your program,'].map((line, i) => (
+          {['Big companies have', 'a security team.'].map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.06em]">
               <motion.span
                 className={`block ${i ? 'text-muted' : ''}`}
@@ -120,7 +120,7 @@ function Hero() {
               animate={{ y: '0%' }}
               transition={{ duration: 1.1, delay: 0.49, ease }}
             >
-              not just your audit.
+              Everyone else has hope.
               {/* Hand-drawn stroke under the key word, drawn once the line has landed. */}
               <svg aria-hidden viewBox="0 0 400 20" preserveAspectRatio="none" className="absolute -bottom-[0.12em] left-[2%] h-[0.22em] w-[94%] overflow-visible">
                 <motion.path
@@ -144,8 +144,8 @@ function Hero() {
           transition={{ duration: 0.9, delay: 0.75, ease }}
           className="mt-8 max-w-[40rem] text-base leading-relaxed md:text-lg"
         >
-          vCISO, compliance, 24x7 SOC and forensics from one accountable partner. For growing fintech, SaaS,
-          healthcare and manufacturing teams.
+          RES-Q-RITY is named to the Select 200 at Forbes India presents DGEMS 2026 — a cohort of companies
+          with global business potential.
         </motion.p>
 
         <motion.div
@@ -177,6 +177,64 @@ function Hero() {
           <div className="grid grid-cols-2 lg:grid-cols-4">
             {entryPoints.map((item, i) => <EntryTile key={item.title} item={item} i={i} />)}
           </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Achievements() {
+  return (
+    <section id="achievements" className="scroll-mt-20 py-24 md:py-32">
+      <div className="wrap">
+        <SectionHeader
+          label="Achievements"
+          title="Recognised for global potential,"
+          muted="built on a clear mission."
+          text="A milestone for our work to make cyber resilience simple and accessible to growing businesses."
+        />
+
+        <div className="mt-12 space-y-12 md:space-y-16">
+          <article className="grid items-center gap-7 md:grid-cols-2 md:gap-12">
+            <figure className="overflow-hidden rounded-lg border border-line bg-[#101010]">
+              <div className="grid aspect-[16/9] place-items-center p-4 sm:p-6">
+                <img
+                  src="/images/dgems-select-200-banner.png"
+                  alt="Forbes India presents DGEMS 2026, the Globalist Entrepreneur Mobility Summit, featuring RES-Q-RITY"
+                  className="block max-h-full w-full object-contain"
+                  loading="lazy"
+                />
+              </div>
+            </figure>
+            <div>
+              <Label><span className="text-accent">2026</span>&nbsp;&nbsp;Forbes India · DGEMS</Label>
+              <h3 className="mt-4 font-wide text-2xl font-semibold text-fg sm:text-3xl">Select 200</h3>
+              <p className="mt-3 max-w-xl leading-relaxed">
+                RES-Q-RITY was selected among companies recognised for their global business potential.
+              </p>
+            </div>
+          </article>
+
+          <article className="grid items-center gap-7 md:grid-cols-2 md:gap-12">
+            <div className="md:order-1">
+              <Label>Global impact</Label>
+              <h3 className="mt-4 font-wide text-2xl font-semibold text-fg sm:text-3xl">Cyber resilience for every growing business.</h3>
+              <p className="mt-3 max-w-xl leading-relaxed">
+                Our goal is to make enterprise-grade security simple and accessible, so businesses everywhere can scale fearlessly.
+              </p>
+              <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-dim">Tejasree Pagidipati · Founder and CEO</p>
+            </div>
+            <figure className="overflow-hidden rounded-lg border border-line bg-black md:order-2">
+              <div className="grid aspect-[16/9] place-items-center p-4 sm:p-6">
+                <img
+                  src="/images/select-200-global-impact.png"
+                  alt="RES-Q-RITY founder Tejasree Pagidipati recognised as a Select 200 entrepreneur, with a mission to make cyber resilience accessible worldwide"
+                  className="block max-h-full w-full object-contain"
+                  loading="lazy"
+                />
+              </div>
+            </figure>
+          </article>
         </div>
       </div>
     </section>
@@ -236,6 +294,7 @@ const serviceRows = [
   { to: '/services#program', title: 'Build your security program', text: 'Virtual CISO, risk and gap assessments, incident response, vendor risk and awareness programs.', tags: ['vCISO', 'Risk', 'IR plan', 'DR & BCP'] },
   { to: '/services#audit', title: 'Audit & compliance', text: 'Readiness through certification for the frameworks your customers and regulators ask for.', tags: ['ISO 27001', 'SOC 2', 'PCI DSS', 'HIPAA'] },
   { to: '/services#ondemand', title: 'On-demand security experts', text: 'Senior people when you need them, from incident response to tabletop exercises.', tags: ['Incident response', 'Tabletops'] },
+  { to: '/services#certificates', title: 'Digital certificate management & automation', text: 'Track certificate ownership and renewals, with automation to help prevent expiry-related outages.', tags: ['Certificate lifecycle', 'Renewal automation'] },
   { to: '/solutions', title: 'Managed SOC & security products', text: 'EDR, SIEM, DLP, email security and more, sourced and deployed through our partners.', tags: ['EDR', 'SIEM', 'DLP', 'SOC'] },
 ]
 
@@ -319,6 +378,7 @@ export default function Home() {
       <Hero />
       <LogoWall />
       <Intro />
+      <Achievements />
       <FrameworksBand />
       <Services />
       <ImageBand />

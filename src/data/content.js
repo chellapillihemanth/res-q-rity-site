@@ -71,7 +71,7 @@ export const serviceTracks = [
     id: 'program',
     title: 'Build Your Own Security Program',
     blurb: 'A security function designed around your business, run by people who have done it before.',
-    items: ['Virtual CISO', 'Incident Response Plan', 'Risk Assessment', 'Cloud Security Assessment', 'Gap Assessment', 'Tabletops', 'Vendor Risk Management', 'Vulnerability Management', 'Security Education & Awareness', 'DR & BCP'],
+    items: ['Virtual CISO', 'Incident Response Plan', 'Risk Assessment', 'Cloud Security Assessment', 'Gap Assessment', 'Tabletops', 'Vendor Risk Management', 'Vulnerability Management', 'Security Education & Awareness', 'DR & BCP', 'Digital Certificate Management & Automation'],
   },
   {
     id: 'audit',
@@ -92,6 +92,7 @@ export const programServices = [
   { icon: Siren, title: 'Incident Response', points: ['Preparation is the foundation', 'Structured methodology for breaches and attacks', 'Preparedness through tabletop exercises and dry runs'] },
   { icon: Target, title: 'Risk Assessment', points: ['Understand the magnitude of potential threats', 'Decide the actions needed to mitigate risk', 'Essential for a robust cybersecurity strategy'] },
   { icon: Cloud, title: 'Cloud Security Assessment', points: ['Identify vulnerabilities and assess risk levels', 'Review architecture, access control and encryption', 'Recommendations aligned with regulation'] },
+  { icon: KeyRound, title: 'Digital Certificate Management & Automation', points: ['Centralised SSL/TLS certificate inventory and ownership', 'Expiry monitoring and renewal planning', 'Automated renewals and deployment to help prevent outages'] },
   { icon: Search, title: 'Gap Assessment', points: ['Critical analysis of technical gaps', 'Identify operational and process gaps', 'Prioritised remediation roadmap'] },
   { icon: Handshake, title: 'Vendor Risk Management', points: ['Identify and mitigate third-party risk', 'Prevent data breaches and financial loss', 'Continuous vendor monitoring'] },
   { icon: Bug, title: 'Vulnerability Management', points: ['Identify, classify, prioritise, remediate', 'Maintain integrity of IT infrastructure', 'Address weaknesses promptly'] },
