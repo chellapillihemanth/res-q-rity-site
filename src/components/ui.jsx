@@ -123,7 +123,8 @@ export function ArrowLink({ to, href, children, className = '' }) {
       <ArrowUpRight className="h-4 w-4 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </>
   )
-  return to ? <Link to={to} className={cls}>{inner}</Link> : <a href={href} className={cls}>{inner}</a>
+  const external = href?.startsWith('http')
+  return to ? <Link to={to} className={cls}>{inner}</Link> : <a href={href} className={cls} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>{inner}</a>
 }
 
 /* Photograph that wipes in on scroll, drifts slightly (parallax) and is graded navy to sit in the dark theme. */

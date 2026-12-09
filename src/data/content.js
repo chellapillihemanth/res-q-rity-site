@@ -316,7 +316,7 @@ export const recognition = [
   { title: 'Honoured by herDigital Story & Cigniti', text: 'Recognised as a notable female-led entrepreneurial venture.' },
   { title: 'Shecurity Global Summit', text: 'Guest speaker at the international summit on women in cybersecurity.' },
   { title: 'DSCI Member', text: 'Member of the Data Security Council of India since 2024.' },
-  { title: 'IIM Bangalore NSRCEL', text: 'Incubated at a leading startup incubator.' },
+  { title: 'IIM Bangalore NSRCEL', text: 'Selected for the NSRCEL startup programme at IIM Bangalore in 2025.' },
 ]
 
 export const frameworks = ['ISO 27001', 'SOC 2', 'PCI DSS', 'HIPAA', 'NIST', 'HITRUST', 'SOX', 'Cyber Essentials', 'ISO 42001', 'ISO 9001', '21 CFR Part 11', 'DPDPA', 'SEBI', 'RBI', 'IRDAI']
@@ -375,7 +375,23 @@ export const faqs = [
   },
 ]
 
-export const founderMessage = 'Our mantra is “Keep Cyber Simple.” Cybersecurity shouldn’t be complex, and we’re here to simplify it for the heart of our economy: small and medium-sized businesses. We understand the pitfalls of one-size-fits-all solutions and the power of strategic, tailored guidance. Let’s simplify cybersecurity together, and make it a seamless part of your business success.'
+export const founderMessage = {
+  heading: 'Every growing business deserves a security team.',
+  paragraphs: [
+    'Attackers don’t check your headcount. They come for a 50-person company the same way they come for a bank, and most growing businesses face them with a fraction of the people and budget.',
+    'I started RES-Q-RITY in 2022 to close that gap. We begin with what you’re actually missing, buy only the technology you need, deploy it, and run it, with compliance built in from day one. One accountable partner instead of four.',
+    'We’re built at T-Hub, trusted by teams like PL Capital, IIT Kanpur C3iHub, Trilegal and Litmus7, and incubated at NSRCEL, IIM Bengaluru. Our next chapter is bigger: to be the security team for growing businesses everywhere, so that scaling fearlessly isn’t something only large enterprises get to do.',
+  ],
+  closing: 'That’s what Simplifying Cyber means to us.',
+  signature: 'Tejasree Pagidipati',
+  signatureRole: 'Founder & CEO, RES-Q-RITY',
+}
+
+// Forbes India presents DGEMS 2026: Select 200 (companies with global business potential).
+export const forbesRecognition = {
+  url: 'https://ms.forbesindia.com/dgems-forbes/select-200-of-2026/',
+  image: '/images/select-200-global-impact.png',
+}
 
 export const leadership = [
   {

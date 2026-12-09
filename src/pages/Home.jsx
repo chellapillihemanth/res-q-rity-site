@@ -6,7 +6,7 @@ import CTA from '../components/CTA'
 import HeroField from '../components/HeroField'
 import { ArrowLink, Button, FadeUp, Label, Photo, Rule, SectionHeader, ease } from '../components/ui'
 import { Approach, Assessment, CaseStudy, Faq, FrameworksBand, ImageBand, Industries, LogoWall, Process, Testimonials } from '../components/sections'
-import { bookingLink, caseStudies, solutionProblems, whatsappHref } from '../data/content'
+import { bookingLink, caseStudies, forbesRecognition, solutionProblems, whatsappHref } from '../data/content'
 
 const credentials = ['Forbes India DGEMS 2026 · Select 200', 'Incubated at IIM Bangalore · NSRCEL', 'Founded in 2022']
 
@@ -144,8 +144,8 @@ function Hero() {
           transition={{ duration: 0.9, delay: 0.75, ease }}
           className="mt-8 max-w-[40rem] text-base leading-relaxed md:text-lg"
         >
-          RES-Q-RITY is named to the Select 200 at Forbes India presents DGEMS 2026 — a cohort of companies
-          with global business potential.
+          vCISO, compliance, 24x7 SOC and forensics from one accountable partner. For growing fintech, SaaS,
+          healthcare and manufacturing teams.
         </motion.p>
 
         <motion.div
@@ -191,51 +191,55 @@ function Achievements() {
           label="Achievements"
           title="Recognised for global potential,"
           muted="built on a clear mission."
-          text="A milestone for our work to make cyber resilience simple and accessible to growing businesses."
         />
 
-        <div className="mt-12 space-y-12 md:space-y-16">
-          <article className="grid items-center gap-7 md:grid-cols-2 md:gap-12">
-            <figure className="overflow-hidden rounded-lg border border-line bg-[#101010]">
-              <div className="grid aspect-[16/9] place-items-center p-4 sm:p-6">
-                <img
-                  src="/images/dgems-select-200-banner.png"
-                  alt="Forbes India presents DGEMS 2026, the Globalist Entrepreneur Mobility Summit, featuring RES-Q-RITY"
-                  className="block max-h-full w-full object-contain"
-                  loading="lazy"
-                />
-              </div>
-            </figure>
-            <div>
-              <Label><span className="text-accent">2026</span>&nbsp;&nbsp;Forbes India · DGEMS</Label>
-              <h3 className="mt-4 font-wide text-2xl font-semibold text-fg sm:text-3xl">Select 200</h3>
-              <p className="mt-3 max-w-xl leading-relaxed">
-                RES-Q-RITY was selected among companies recognised for their global business potential.
-              </p>
-            </div>
-          </article>
+        {/* One card: the Forbes banner edge to edge, then the story beside the founder's Select 200 card. */}
+        <FadeUp className="mt-12 overflow-hidden rounded-xl border border-line bg-ink-2">
+          <div className="border-b border-line bg-[#0d0d0d]">
+            <img
+              src="/images/dgems-select-200-banner.png"
+              alt="Forbes India presents DGEMS 2026, the D Globalist Entrepreneur Mobility Summit, featuring RES-Q-RITY"
+              className="block h-auto w-full"
+              loading="lazy"
+            />
+          </div>
 
-          <article className="grid items-center gap-7 md:grid-cols-2 md:gap-12">
-            <div className="md:order-1">
-              <Label>Global impact</Label>
-              <h3 className="mt-4 font-wide text-2xl font-semibold text-fg sm:text-3xl">Cyber resilience for every growing business.</h3>
-              <p className="mt-3 max-w-xl leading-relaxed">
-                Our goal is to make enterprise-grade security simple and accessible, so businesses everywhere can scale fearlessly.
+          <div className="grid items-center gap-10 p-6 sm:p-8 md:grid-cols-12 md:gap-14 md:p-12">
+            <div className="md:col-span-7">
+              <Label><span className="text-accent">2026</span>&nbsp;&nbsp;Forbes India presents DGEMS</Label>
+              <h3 className="mt-4 font-wide text-3xl font-semibold leading-[1.1] tracking-[-0.02em] text-fg md:text-[2.6rem]">
+                Named to the Select 200
+              </h3>
+              <p className="mt-4 max-w-xl leading-relaxed md:text-lg">
+                Selected among 200 companies with global business potential at the D Globalist Entrepreneur Mobility
+                Summit 2026. Our founder, Tejasree Pagidipati, was recognised as an eXtrepreneur.
               </p>
-              <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-dim">Tejasree Pagidipati · Founder and CEO</p>
-            </div>
-            <figure className="overflow-hidden rounded-lg border border-line bg-black md:order-2">
-              <div className="grid aspect-[16/9] place-items-center p-4 sm:p-6">
-                <img
-                  src="/images/select-200-global-impact.png"
-                  alt="RES-Q-RITY founder Tejasree Pagidipati recognised as a Select 200 entrepreneur, with a mission to make cyber resilience accessible worldwide"
-                  className="block max-h-full w-full object-contain"
-                  loading="lazy"
-                />
+
+              <figure className="mt-8 max-w-xl rounded-lg border border-line bg-ink p-6">
+                <Label>Our impact statement</Label>
+                <blockquote className="mt-3 font-wide text-lg leading-snug text-fg md:text-xl">
+                  Enterprise-grade cyber resilience, simple and accessible to every growing business, in every corner of
+                  the world.
+                </blockquote>
+              </figure>
+
+              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+                <Button href={forbesRecognition.url} target="_blank" rel="noreferrer" variant="secondary">View on Forbes India</Button>
+                <ArrowLink to="/about#leadership">Read the founder’s message</ArrowLink>
               </div>
+            </div>
+
+            <figure className="mx-auto w-full max-w-md md:col-span-5">
+              <img
+                src="/images/select-200-global-impact.png"
+                alt="Tejasree Pagidipati recognised as a Select 200 eXtrepreneur by Forbes India and D Globalist"
+                className="w-full rounded-lg border border-line shadow-[0_30px_60px_-25px_rgba(0,0,0,0.8)]"
+                loading="lazy"
+              />
+              <figcaption className="mt-3 text-center text-xs text-muted">Forbes India × D Globalist · Select 200, 2026</figcaption>
             </figure>
-          </article>
-        </div>
+          </div>
+        </FadeUp>
       </div>
     </section>
   )

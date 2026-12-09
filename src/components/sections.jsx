@@ -4,7 +4,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react'
 import { Check, Minus, ArrowLeft, ArrowRight, Plus } from 'lucide-react'
 import {
   clientLogos, approach, engagementSteps, testimonials, recognition, roadmap,
-  frameworks, industries, faqs, leadership, founderMessage, bookingLink,
+  frameworks, industries, faqs, leadership, founderMessage, forbesRecognition, bookingLink,
 } from '../data/content'
 import { ArrowLink, Button, FadeUp, Label, Photo, Reveal, Rule, SectionHeader, ease } from './ui'
 
@@ -198,7 +198,24 @@ export function Recognition({ index = '07' }) {
     <section className="py-24 md:py-28">
       <div className="wrap">
         <SectionHeader index={index} label="Recognition" title="Built inside leading" muted="startup and security ecosystems." />
-        <div className="mt-14 grid gap-px overflow-hidden border-y border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <FadeUp className="mt-14 grid items-center gap-8 overflow-hidden rounded-lg border border-line bg-ink-2 p-6 md:grid-cols-12 md:gap-12 md:p-10">
+          <img
+            src={forbesRecognition.image}
+            alt="Tejasree Pagidipati recognised in the Forbes India DGEMS 2026 Select 200"
+            loading="lazy"
+            className="w-full rounded-md border border-line md:col-span-5"
+          />
+          <div className="md:col-span-7">
+            <Label><span className="text-accent">2026</span>&nbsp;&nbsp;Forbes India presents DGEMS</Label>
+            <h3 className="mt-4 font-wide text-2xl font-semibold leading-snug text-fg md:text-3xl">Named to the Select 200</h3>
+            <p className="mt-3 max-w-xl leading-relaxed">
+              RES-Q-RITY was selected among 200 companies with global business potential at the D Globalist Entrepreneur
+              Mobility Summit 2026, with our founder recognised as an eXtrepreneur.
+            </p>
+            <div className="mt-6"><ArrowLink href={forbesRecognition.url}>View on Forbes India</ArrowLink></div>
+          </div>
+        </FadeUp>
+        <div className="mt-6 grid gap-px overflow-hidden border-y border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {recognition.map((r, i) => (
             <FadeUp key={r.title} delay={i * 0.08} className="bg-ink py-8 pr-6 sm:px-6 sm:first:pl-0">
               <p className="font-medium text-fg">{r.title}</p>
@@ -321,9 +338,13 @@ export function Leadership({ index = '01' }) {
           <div className="flex flex-col md:col-span-7">
             <FadeUp delay={0.1}>
               <Label className="!text-dim">Founder’s message</Label>
-              <blockquote className="mt-5 font-wide text-xl font-normal leading-[1.4] tracking-[-0.01em] text-fg md:text-[1.75rem]">
-                <span className="text-accent">“</span>{founderMessage}<span className="text-accent">”</span>
-              </blockquote>
+              <h3 className="mt-5 font-wide text-2xl font-semibold leading-[1.2] tracking-[-0.015em] text-fg md:text-[2rem]">
+                {founderMessage.heading}
+              </h3>
+              <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-fg/85 md:text-base">
+                {founderMessage.paragraphs.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+              </div>
+              <p className="mt-6 font-wide text-lg font-medium text-accent">{founderMessage.closing}</p>
             </FadeUp>
             <FadeUp delay={0.2} className="mt-10 border-t border-line pt-6 md:mt-auto">
               <p className="font-wide text-xl font-semibold text-fg">{founder.name}</p>
