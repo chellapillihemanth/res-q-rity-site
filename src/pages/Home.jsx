@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { ArrowUpRight, MessageCircle } from 'lucide-react'
 import CTA from '../components/CTA'
+import CertBadges from '../components/CertBadges'
 import HeroField from '../components/HeroField'
 import { ArrowLink, Button, FadeUp, Label, Photo, Rule, SectionHeader, ease } from '../components/ui'
 import { Approach, Assessment, CaseStudy, Faq, FrameworksBand, ImageBand, Industries, LogoWall, Process, Testimonials } from '../components/sections'
@@ -256,6 +257,10 @@ function Intro() {
           muted="on a mission to simplify cyber."
           text="No generic templates. Every engagement is built around your business, your regulators and your risk appetite, by a team that has implemented these controls before."
         />
+        <FadeUp className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 md:ml-[25%]">
+          <CertBadges />
+          <p className="font-wide text-lg font-medium text-fg md:text-xl">We are ISO 27001 &amp; ISO 9001 certified.</p>
+        </FadeUp>
         <div className="mt-16 grid gap-px overflow-hidden border-y border-line bg-line md:ml-[25%] md:grid-cols-3">
           {[
             ['11', 'Enterprise clients across fintech, healthcare, manufacturing and SaaS'],

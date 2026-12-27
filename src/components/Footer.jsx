@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { navLinks, contact, address } from '../data/content'
 import { landingPages } from '../data/landing'
 import SocialLinks from './SocialIcons'
+import CertBadges from './CertBadges'
 
 const serviceLinks = [
   { label: 'Security program', to: '/services#program' },
@@ -26,6 +27,10 @@ export default function Footer() {
           <a href={`mailto:${contact.email}`} className="link-underline mt-8 inline-block font-wide text-xl font-medium text-fg md:text-2xl">
             {contact.email}
           </a>
+          <div className="mt-10">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-dim">ISO 27001 &amp; ISO 9001 certified</p>
+            <CertBadges className="mt-4" />
+          </div>
         </div>
 
         <div className="md:col-span-2">
